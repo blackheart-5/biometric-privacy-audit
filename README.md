@@ -46,4 +46,4 @@ and decrypted network evidence.
 | `analyze_flows.py`, `*_output.txt` | capture analysis and results |
 | `screenshots/` | evidence |
 
-*Academic security project, performed only on my own device and my own data.*
+*Performed only on my own device and my own data.*
