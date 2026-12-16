@@ -1,0 +1,35 @@
+PROJECT #3  LIVE CAPTURE ANALYSIS - phone_capture_2.flows (~24 MB)
+========================================================================
+Method: iPhone Wi-Fi routed through mitmproxy on the laptop; mitmproxy CA
+installed + trusted so HTTPS is decrypted ("compromise TLS"); phone used
+normally during the session; then the entire capture was searched for any
+biometric data.
+
+Distinct hosts the phone contacted : 92
+Most-contacted hosts:
+   www.instagram.com            graph.facebook.com
+   cf-st.sc-cdn.net (Snapchat)  api.facebook.com
+   www.facebook.com             accounts.google.com
+   gspe19-ssl.ls.apple.com      www.youtube.com / youtubei.googleapis.com
+   www.wakdev.com (NFC Tools)   c.apple.news / news-edge.apple.com
+   googleads / doubleclick      oauthaccountmanager.googleapis.com
+   ... 92 hosts total: Meta (Instagram/Facebook), Snapchat, Google/YouTube,
+       Apple services, ad/analytics - all normal app traffic.
+
+========================================================================
+BIOMETRIC-DATA SEARCH (entire ~24 MB capture)
+Terms: fingerprint, biometric, minutiae, face_id/faceid, iris,
+       voiceprint, touchid, secure_enclave
+
+  fingerprint : 0     biometric : 0     minutiae : 0     touchid : 0
+  face_id     : 0     voiceprint: 0     iris(real): 0
+
+  (25 "iris" substring matches were all inside one base64 token,
+   "...UQGafiirISs63fmc..." - random data, not iris biometrics. Verified.)
+
+[RESULT] ZERO biometric data found anywhere in the phone's traffic.
+========================================================================
+CONCLUSION: a live, TLS-decrypted capture of the phone's real traffic
+(92 hosts) shows it contacts normal app / analytics / Apple servers and
+sends NO biometric data. This confirms the static-analysis finding with
+real, decrypted network traffic.

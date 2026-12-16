@@ -1,0 +1,23 @@
+PROJECT #3  STATIC-ANALYSIS EXPERIMENT (real app: Smonet 3.5.7)
+Q: does the app obtain, and can it transmit, the raw fingerprint?
+====================================================================
+
+[1] Biometric APIs the app calls:
+    yes  FingerprintManager     (x4)
+    yes  FingerprintManagerCompat (x6)
+    yes  CryptoObject           (x7)
+
+[2] What the sensor hands back to the app (callbacks):
+    onAuthenticationSucceeded  -> a success/fail result only
+    onAuthenticationFailed  -> a success/fail result only
+    onAuthenticationError  -> a success/fail result only
+
+[3] Any symbol for the raw biometric itself (template/image/minutiae)?
+    NONE - the app has no field/class for a raw fingerprint.
+
+====================================================================
+RESULT: the app authenticates via the fingerprint API but only ever receives
+a yes/no result (+ a CryptoObject to sign with). It never holds the fingerprint
+template/image, so it has nothing raw to send. This matches Android's design:
+the template stays in the TEE/secure hardware and is never exposed to the app.
+=> No path for the raw fingerprint to leave the device via this app.
